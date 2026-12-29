@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StevanFreeborn.Elm.Tui.Spectre/StevanFreeborn.Elm.Tui.Spectre.csproj" />
+    <Project Path="src/StevanFreeborn.Elm.Tui/StevanFreeborn.Elm.Tui.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StevanFreeborn.Elm.Tui.Spectre.Tests/StevanFreeborn.Elm.Tui.Spectre.Tests.csproj" />
+    <Project Path="tests/StevanFreeborn.Elm.Tui.Tests/StevanFreeborn.Elm.Tui.Tests.csproj" />
+  </Folder>
+</Solution>

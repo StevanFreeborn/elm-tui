@@ -1,0 +1,37 @@
+name: Pull Request
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+jobs:
+  build-and-test:
+    name: Build, format, test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+            11.0.x
+      - name: Restore
+        run: dotnet restore StevanFreeborn.Elm.Tui.slnx
+      - name: Build
+        run: dotnet build StevanFreeborn.Elm.Tui.slnx --no-restore -c Release
+      - name: Check formatting
+        run: dotnet format StevanFreeborn.Elm.Tui.slnx --verify-no-changes
+      - name: Test
+        run: |
+          dotnet test --project tests/StevanFreeborn.Elm.Tui.Tests/StevanFreeborn.Elm.Tui.Tests.csproj --no-build -c Release
+          dotnet test --project tests/StevanFreeborn.Elm.Tui.Spectre.Tests/StevanFreeborn.Elm.Tui.Spectre.Tests.csproj --no-build -c Release
+      - name: Pack (validation)
+        run: |
+          dotnet pack src/StevanFreeborn.Elm.Tui/StevanFreeborn.Elm.Tui.csproj --no-build -c Release -o ./artifacts
+          dotnet pack src/StevanFreeborn.Elm.Tui.Spectre/StevanFreeborn.Elm.Tui.Spectre.csproj --no-build -c Release -o ./artifacts
