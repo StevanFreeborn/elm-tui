@@ -4,15 +4,15 @@ namespace StevanFreeborn.Elm.Tui.Tests;
 
 public sealed class TerminalSubsTests
 {
-  private sealed class FakeTerminalInput(IEnumerable<ConsoleKeyInfo> keys, TerminalSize initialSize) : ITerminalInput
+  private sealed class FakeTerminalInput(
+    IEnumerable<ConsoleKeyInfo> keys,
+    TerminalSize initialSize,
+    IEnumerable<TerminalSize>? subsequentSizes = null
+  ) : ITerminalInput
   {
     private readonly Queue<ConsoleKeyInfo> _keys = new(keys);
+    private readonly Queue<TerminalSize> _subsequentSizes = new(subsequentSizes ?? []);
     private TerminalSize _size = initialSize;
-
-    public void SetSize(TerminalSize size)
-    {
-      _size = size;
-    }
 
     public bool KeyAvailable => _keys.Count > 0;
 
@@ -23,7 +23,13 @@ public sealed class TerminalSubsTests
 
     public TerminalSize GetSize()
     {
-      return _size;
+      var current = _size;
+      if (_subsequentSizes.TryDequeue(out var next))
+      {
+        _size = next;
+      }
+
+      return current;
     }
   }
 
@@ -99,17 +105,15 @@ public sealed class TerminalSubsTests
   [Fact]
   public async Task ResizeSubscription_DispatchesNewTerminalDimensions()
   {
-    var input = new FakeTerminalInput([], new TerminalSize(80, 24));
+    var input = new FakeTerminalInput(
+      [],
+      new TerminalSize(80, 24),
+      [new TerminalSize(80, 24), new TerminalSize(120, 40)]
+    );
     var renderer = new RecordingRenderer();
-    using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+    using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
 
     var program = new ResizeQuitProgram(input);
-
-    _ = Task.Run(async () =>
-    {
-      await Task.Delay(30, cts.Token);
-      input.SetSize(new TerminalSize(120, 40));
-    }, cts.Token);
 
     await ElmRuntime.RunAsync(program, renderer, cts.Token);
 
