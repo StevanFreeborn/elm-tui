@@ -19,7 +19,8 @@ public static class SpectreServiceCollectionExtensions
   /// <returns>The same service collection for chaining.</returns>
   public static IServiceCollection AddSpectreRenderer(
     this IServiceCollection services,
-    bool useAlternateScreen = true)
+    bool useAlternateScreen = true
+  )
   {
     ArgumentNullException.ThrowIfNull(services);
 

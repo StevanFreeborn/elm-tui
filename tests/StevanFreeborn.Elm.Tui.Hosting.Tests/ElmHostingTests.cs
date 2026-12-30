@@ -33,13 +33,17 @@ public sealed class ElmHostingTests
 
     public Task RunAsync(
       Func<Func<string, ValueTask>, CancellationToken, Task> appLoop,
-      CancellationToken cancellationToken)
+      CancellationToken cancellationToken
+    )
     {
-      return appLoop(view =>
-      {
-        Frames.Add(view);
-        return ValueTask.CompletedTask;
-      }, cancellationToken);
+      return appLoop(
+        view =>
+        {
+          Frames.Add(view);
+          return ValueTask.CompletedTask;
+        },
+        cancellationToken
+      );
     }
   }
 
@@ -48,7 +52,8 @@ public sealed class ElmHostingTests
   {
     public Task RunAsync(
       Func<Func<IRenderable, ValueTask>, CancellationToken, Task> appLoop,
-      CancellationToken cancellationToken)
+      CancellationToken cancellationToken
+    )
     {
       return Task.CompletedTask;
     }
