@@ -12,7 +12,8 @@ namespace StevanFreeborn.Elm.Tui.Hosting;
 public sealed class ElmHostedService<TModel, TMsg, TView>(
   IElmProgram<TModel, TMsg, TView> program,
   IRenderer<TView> renderer,
-  IHostApplicationLifetime lifetime) : BackgroundService
+  IHostApplicationLifetime lifetime
+) : BackgroundService
 {
   /// <inheritdoc />
   protected override async Task ExecuteAsync(CancellationToken stoppingToken)
