@@ -31,7 +31,9 @@ jobs:
         run: |
           dotnet test --project tests/StevanFreeborn.Elm.Tui.Tests/StevanFreeborn.Elm.Tui.Tests.csproj --no-build -c Release
           dotnet test --project tests/StevanFreeborn.Elm.Tui.Spectre.Tests/StevanFreeborn.Elm.Tui.Spectre.Tests.csproj --no-build -c Release
+          dotnet test --project tests/StevanFreeborn.Elm.Tui.Hosting.Tests/StevanFreeborn.Elm.Tui.Hosting.Tests.csproj --no-build -c Release
       - name: Pack (validation)
         run: |
           dotnet pack src/StevanFreeborn.Elm.Tui/StevanFreeborn.Elm.Tui.csproj --no-build -c Release -o ./artifacts
           dotnet pack src/StevanFreeborn.Elm.Tui.Spectre/StevanFreeborn.Elm.Tui.Spectre.csproj --no-build -c Release -o ./artifacts
+          dotnet pack src/StevanFreeborn.Elm.Tui.Hosting/StevanFreeborn.Elm.Tui.Hosting.csproj --no-build -c Release -o ./artifacts
