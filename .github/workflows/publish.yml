@@ -101,6 +101,7 @@ jobs:
         run: |
           dotnet pack src/StevanFreeborn.Elm.Tui/StevanFreeborn.Elm.Tui.csproj -c Release -o ./artifacts
           dotnet pack src/StevanFreeborn.Elm.Tui.Spectre/StevanFreeborn.Elm.Tui.Spectre.csproj -c Release -o ./artifacts
+          dotnet pack src/StevanFreeborn.Elm.Tui.Hosting/StevanFreeborn.Elm.Tui.Hosting.csproj -c Release -o ./artifacts
       - name: NuGet Login
         id: login
         uses: NuGet/login@v1
